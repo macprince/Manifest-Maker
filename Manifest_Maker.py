@@ -11,6 +11,10 @@ if __name__ == '__main__':
     def local_path(file):
         return Path(__file__).resolve().parent / file
 
+    def split_list(value):
+        """Split a comma-separated string into stripped non-empty items."""
+        return [item.strip() for item in value.split(",") if item.strip()]
+
     # Load in config file
     config = local_path("config.json")
     try:
@@ -37,14 +41,11 @@ if __name__ == '__main__':
             pl['asset_tag'] = row.get('Asset',"")
             pl['notes'] = row.get('Notes',"")
 
-            pl['included_manifests'] = row.get("Included Manifests","").split(",")
-            pl['managed_installs'] = row.get("Managed Installs","").split(",")
-            pl['optional_installs'] = row.get("Optional Installs","").split(",")
+            pl['included_manifests'] = split_list(row.get("Included Manifests", ""))
+            pl['managed_installs'] = split_list(row.get("Managed Installs", ""))
+            pl['optional_installs'] = split_list(row.get("Optional Installs", ""))
 
-            if row['Catalogs'] != "":
-                pl['catalogs'] = row['Catalogs'].split(",")
-            else:
-                pl['catalogs'] = ['production']
+            pl['catalogs'] = split_list(row.get('Catalogs', "")) or ['production']
 
             manifest = manifests_path / row['Serial'] 
             print(f"Creating manifest for {row['Serial']}")
