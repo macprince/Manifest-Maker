@@ -49,7 +49,7 @@ if __name__ == '__main__':
             manifest = manifests_path / row['Serial'] 
             print(f"Creating manifest for {row['Serial']}")
             with open(manifest, 'wb+') as f:
-                pl = plistlib.dump(pl, f)
+                plistlib.dump(pl, f)
             
     else:
         print("No data loaded")
